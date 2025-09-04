@@ -1,0 +1,54 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  ignore = "git diff --quiet HEAD^ HEAD -- ."
+
+[build.environment]
+  NODE_VERSION = "18"
+  NPM_VERSION = "9"
+  NODE_ENV = "production"
+
+# Redirect all requests to index.html for client-side routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https://stream.example.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;"
+
+# Development settings
+[dev]
+  command = "npm run dev"
+  port = 3000
+  publish = "public"
+  targetPort = 3000
+  autoLaunch = true
+
+[dev.environment]
+  NODE_ENV = "development"
+  STREAM_URL = "https://stream.example.com"
+
+# Production context settings
+[context.production]
+  [context.production.environment]
+    NODE_ENV = "production"
+    STREAM_URL = "https://stream.example.com"
+
+# Deploy preview settings (for PRs)
+[context.deploy-preview]
+  [context.deploy-preview.environment]
+    NODE_ENV = "staging"
+    STREAM_URL = "https://staging-stream.example.com"
+
+[context.branch-deploy]
+  [context.branch-deploy.environment]
+    NODE_ENV = "staging"
+    STREAM_URL = "https://staging-stream.example.com"

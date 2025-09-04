@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Morning Vibes",
+    "host": "DJ Sunrise",
+    "startTime": "06:00",
+    "endTime": "10:00",
+    "description": "Start your day with the best morning tunes and positive energy.",
+    "genre": "Pop, Indie, Acoustic"
+  },
+  {
+    "title": "Workday Flow",
+    "host": "Alex & Jamie",
+    "startTime": "10:00",
+    "endTime": "14:00",
+    "description": "Stay productive with our curated work-friendly playlist.",
+    "genre": "Chill, Lo-fi, Electronic"
+  },
+  {
+    "title": "Afternoon Delight",
+    "host": "DJ Sunny",
+    "startTime": "14:00",
+    "endTime": "18:00",
+    "description": "The perfect soundtrack for your afternoon activities.",
+    "genre": "Pop, Rock, Dance"
+  },
+  {
+    "title": "Evening Chill",
+    "host": "Sarah Chen",
+    "startTime": "18:00",
+    "endTime": "22:00",
+    "description": "Unwind after a long day with smooth tunes and great vibes.",
+    "genre": "Jazz, Soul, R&B"
+  },
+  {
+    "title": "Night Beats",
+    "host": "Midnight Crew",
+    "startTime": "22:00",
+    "endTime": "02:00",
+    "description": "Late night electronic and ambient sounds to keep you company.",
+    "genre": "Electronic, Ambient, Downtempo"
+  },
+  {
+    "title": "Early Bird Special",
+    "host": "Early Riser",
+    "startTime": "02:00",
+    "endTime": "06:00",
+    "description": "For the night owls and early risers, we've got you covered.",
+    "genre": "Ambient, Classical, Acoustic"
+  }
+]

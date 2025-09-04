@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netlify Radio</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Netlify Radio</h1>
+            <p>Your open-source radio station</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="player-section">
+            <div class="player">
+                <div class="album-art">
+                    <img id="albumArt" src="/images/radio-default.jpg" alt="Now Playing">
+                </div>
+                <div class="player-controls">
+                    <div class="now-playing">
+                        <h2 id="songTitle">Loading...</h2>
+                        <p id="artistName">Netlify Radio</p>
+                    </div>
+                    <audio id="radioPlayer" preload="none">
+                        <source src="https://stream.example.com/radio.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <div class="controls">
+                        <button id="playPauseBtn" class="btn btn-primary">
+                            <span class="play-icon">▶</span>
+                            <span class="pause-icon" style="display: none;">❚❚</span>
+                        </button>
+                        <div class="volume-control">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.8">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="schedule">
+            <h2>Today's Schedule</h2>
+            <div id="scheduleList" class="schedule-list">
+                <!-- Schedule will be loaded here -->
+                <div class="loading">Loading schedule...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2023 Netlify Radio | Open Source Radio Platform</p>
+        </div>
+    </footer>
+
+    <script src="/js/player.js" type="module"></script>
+    <script src="/js/schedule.js" type="module"></script>
+</body>
+</html>
